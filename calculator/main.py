@@ -14,6 +14,18 @@ def main():
         return
 
     expression = " ".join(sys.argv[1:])
+    new_expression = ""
+    for i, char in enumerate(expression):
+        if char in ['+', '-', '*', '/']:
+            if i > 0 and expression[i-1] != ' ':
+                new_expression += ' '
+            new_expression += char
+            if i < len(expression) - 1 and expression[i+1] != ' ':
+                new_expression += ' '
+        else:
+            new_expression += char
+    expression = " ".join(new_expression.split())
+
     try:
         result = calculator.evaluate(expression)
         to_print = render(expression, result)

@@ -1,5 +1,7 @@
 # calculator.py
 
+import re
+
 class Calculator:
     def __init__(self):
         self.operators = {
@@ -9,7 +11,7 @@ class Calculator:
             "/": lambda a, b: a / b,
         }
         self.precedence = {
-            "+": 3,
+            "+": 1,
             "-": 1,
             "*": 2,
             "/": 2,
@@ -18,6 +20,11 @@ class Calculator:
     def evaluate(self, expression):
         if not expression or expression.isspace():
             return None
+
+        # Add spaces around operators if they are missing
+        expression = re.sub(r'([+\-*/])', r' \1 ', expression)
+        expression = " ".join(expression.split())
+
         tokens = expression.strip().split()
         return self._evaluate_infix(tokens)
 
